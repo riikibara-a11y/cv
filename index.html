@@ -4,163 +4,254 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Semih Bayoğlu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink:#2a2d34; --muted:#636a75; --bg:#fbf8f3; --card:#ffffff; --line:#ece6dc;
-    --mint:#e3f2ec; --mint-ink:#2f6b57; --peach:#fdeadf; --peach-ink:#9a4f2c;
-    --lilac:#ece8f7; --lilac-ink:#5a4a8c; --sky:#e4eff8; --sky-ink:#2f5f86;
+    --ink:#3b2a1e; --muted:#6e5a48; --wood:#8a5a32; --wood-dark:#5e3b1f;
+    --paper:#fff4dc; --paper-2:#fdebc4;
+    --grass:#6dbb55; --grass-dark:#4e9a3d;
+    --berry:#d9546b; --sky:#7cc8f2; --plum:#7d5fb3; --sun:#f2b53a;
   }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; }
-  .wrap { max-width:860px; margin:0 auto; padding:0 22px; }
-  header { padding:64px 0 36px; }
-  .hello { display:inline-block; background:var(--mint); color:var(--mint-ink); font-size:.85rem; font-weight:600; padding:4px 12px; border-radius:999px; }
-  h1 { font-size:2.4rem; margin:14px 0 6px; letter-spacing:-.01em; }
-  .lead { font-size:1.12rem; color:var(--muted); max-width:640px; margin:0; }
-  nav { display:flex; gap:18px; flex-wrap:wrap; margin-top:22px; }
-  nav a { color:var(--ink); text-decoration:none; border-bottom:2px solid var(--line); padding-bottom:2px; }
-  nav a:hover { border-color:var(--mint-ink); }
-  section { padding:30px 0; }
-  h2 { font-size:1.45rem; margin:0 0 6px; }
-  .sub { color:var(--muted); margin:0 0 22px; }
-  .yt { background:var(--peach); border-radius:16px; padding:28px; }
-  .yt h2 { color:var(--peach-ink); }
-  .yt .tags { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 20px; }
-  .yt .tags span { background:#fff; border-radius:999px; padding:3px 12px; font-size:.88rem; }
-  .btn { display:inline-block; background:var(--peach-ink); color:#fff; text-decoration:none; padding:9px 18px; border-radius:10px; font-weight:600; }
+  body {
+    margin:0; color:var(--ink); line-height:1.65;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:
+      linear-gradient(180deg, #7cc8f2 0px, #a8dcf5 420px, #c9eba6 700px, var(--grass) 1100px, var(--grass-dark) 100%);
+    background-attachment:fixed;
+  }
+  h1, h2, h3, .pix { font-family:"Pixelify Sans", system-ui, sans-serif; }
+  .scene { display:block; width:100%; height:auto; image-rendering:pixelated; }
+  .wrap { max-width:900px; margin:0 auto; padding:0 18px; }
+
+  .panel {
+    background:var(--paper); border:4px solid var(--wood); border-radius:6px;
+    box-shadow:0 0 0 4px var(--wood-dark), 8px 8px 0 4px rgba(60,35,15,.35);
+    padding:26px 28px; margin:34px 0;
+  }
+  .intro { margin-top:-70px; position:relative; }
+  .badge { display:inline-block; background:var(--sun); color:var(--wood-dark); font-family:"Pixelify Sans"; font-weight:700; padding:2px 12px; border:3px solid var(--wood-dark); border-radius:4px; }
+  h1 { font-size:2.5rem; margin:12px 0 6px; color:var(--wood-dark); }
+  h2 { font-size:1.7rem; margin:0 0 6px; color:var(--wood-dark); }
+  .lead { font-size:1.1rem; margin:0; }
+  nav { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  nav a { font-family:"Pixelify Sans"; text-decoration:none; color:#fff; background:var(--grass-dark); border:3px solid #2f6b25; padding:4px 12px; border-radius:4px; }
+  nav a:hover { background:var(--grass); }
+  .sub { color:var(--muted); margin:0 0 20px; }
+
+  .videos { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:18px; }
+  .vid { background:var(--paper-2); border:3px solid var(--wood); border-radius:6px; padding:10px; }
+  .vid .frame { position:relative; padding-top:56.25%; background:#2b1d12; border-radius:3px; overflow:hidden; }
+  .vid iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .vid p { margin:8px 2px 0; font-family:"Pixelify Sans"; font-size:1.05rem; }
+
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
-  .card h3 { margin:0 0 4px; font-size:1.08rem; }
-  .meta { font-size:.82rem; font-weight:600; display:inline-block; padding:2px 10px; border-radius:999px; margin-bottom:10px; }
-  .t-digital .meta { background:var(--lilac); color:var(--lilac-ink); }
-  .t-life .meta { background:var(--mint); color:var(--mint-ink); }
-  .t-branch .meta { background:var(--sky); color:var(--sky-ink); }
-  .card p { margin:0 0 10px; }
-  .card .gain { font-size:.93rem; color:var(--muted); margin:0; }
+  .card { background:#fffaf0; border:3px solid var(--wood); border-radius:6px; padding:18px 20px; }
+  .card h3 { margin:0 0 6px; font-size:1.25rem; color:var(--wood-dark); }
+  .tag { display:inline-block; font-family:"Pixelify Sans"; font-size:.9rem; color:#fff; padding:1px 10px; border-radius:3px; margin-bottom:8px; }
+  .t-digital .tag { background:var(--plum); }
+  .t-branch .tag { background:#2f86b8; }
+  .t-life .tag { background:var(--berry); }
+  .card p { margin:0 0 8px; }
+  .card .gain { font-size:.94rem; color:var(--muted); margin:0; }
   .wide { grid-column:1 / -1; }
-  .closing { background:var(--mint); border-radius:16px; padding:28px; }
-  .closing h2 { color:var(--mint-ink); }
-  .extra { font-size:.92rem; color:var(--muted); }
-  footer { padding:36px 0 56px; color:var(--muted); font-size:.92rem; }
-  footer a { color:var(--ink); }
-  @media (max-width:680px) { .grid { grid-template-columns:1fr; } h1 { font-size:1.9rem; } header { padding-top:40px; } }
+
+  footer { text-align:center; color:#fff; padding:10px 0 50px; text-shadow:0 2px 0 rgba(0,0,0,.25); }
+  footer a { color:#fff; }
+  @media (max-width:680px) { .grid { grid-template-columns:1fr; } h1 { font-size:1.9rem; } .intro { margin-top:-30px; } .panel { padding:20px; } }
 </style>
 </head>
 <body>
+
+<!-- Original pixel-art farm scene -->
+<svg class="scene" viewBox="0 0 320 120" shape-rendering="crispEdges" aria-hidden="true">
+  <rect width="320" height="120" fill="#7cc8f2"/>
+  <rect y="40" width="320" height="20" fill="#9ad6f4"/>
+  <rect y="56" width="320" height="12" fill="#ffd9a0"/>
+  <!-- sun -->
+  <rect x="262" y="14" width="16" height="16" fill="#f2b53a"/>
+  <rect x="258" y="18" width="24" height="8" fill="#f2b53a"/>
+  <rect x="266" y="10" width="8" height="24" fill="#f2b53a"/>
+  <rect x="264" y="16" width="6" height="6" fill="#ffe08a"/>
+  <!-- clouds -->
+  <g fill="#ffffff">
+    <rect x="30" y="18" width="34" height="6"/><rect x="36" y="13" width="18" height="6"/><rect x="40" y="24" width="30" height="5"/>
+    <rect x="150" y="10" width="28" height="5"/><rect x="156" y="6" width="14" height="5"/><rect x="146" y="15" width="38" height="5"/>
+    <rect x="205" y="30" width="22" height="4"/><rect x="210" y="27" width="10" height="4"/>
+  </g>
+  <!-- far hills -->
+  <g fill="#8fcf78">
+    <rect x="0" y="58" width="60" height="20"/><rect x="10" y="54" width="40" height="6"/><rect x="20" y="50" width="20" height="6"/>
+    <rect x="90" y="60" width="90" height="20"/><rect x="105" y="55" width="60" height="6"/><rect x="120" y="51" width="30" height="6"/>
+    <rect x="210" y="57" width="110" height="20"/><rect x="230" y="52" width="70" height="6"/><rect x="250" y="48" width="34" height="6"/>
+  </g>
+  <!-- meadow -->
+  <rect y="70" width="320" height="50" fill="#6dbb55"/>
+  <rect y="70" width="320" height="3" fill="#7fca63"/>
+  <!-- path -->
+  <rect x="60" y="96" width="16" height="24" fill="#d9b27c"/>
+  <rect x="58" y="104" width="20" height="16" fill="#d9b27c"/>
+  <!-- house -->
+  <rect x="40" y="70" width="56" height="28" fill="#e9c38b"/>
+  <rect x="40" y="70" width="56" height="2" fill="#d1a66b"/>
+  <rect x="36" y="66" width="64" height="6" fill="#c8553d"/>
+  <rect x="40" y="60" width="56" height="6" fill="#c8553d"/>
+  <rect x="46" y="54" width="44" height="6" fill="#b4432e"/>
+  <rect x="54" y="48" width="28" height="6" fill="#c8553d"/>
+  <rect x="80" y="44" width="6" height="12" fill="#7a5a48"/>
+  <rect x="62" y="82" width="12" height="16" fill="#7a4a2a"/>
+  <rect x="71" y="89" width="2" height="2" fill="#f2b53a"/>
+  <rect x="46" y="78" width="10" height="9" fill="#5e3b1f"/><rect x="47" y="79" width="8" height="7" fill="#9fd8ff"/><rect x="50" y="79" width="1" height="7" fill="#5e3b1f"/>
+  <rect x="80" y="78" width="10" height="9" fill="#5e3b1f"/><rect x="81" y="79" width="8" height="7" fill="#ffe08a"/><rect x="84" y="79" width="1" height="7" fill="#5e3b1f"/>
+  <!-- fence -->
+  <g fill="#a8774a">
+    <rect x="104" y="88" width="96" height="2"/><rect x="104" y="93" width="96" height="2"/>
+    <rect x="104" y="85" width="3" height="12"/><rect x="120" y="85" width="3" height="12"/><rect x="136" y="85" width="3" height="12"/>
+    <rect x="152" y="85" width="3" height="12"/><rect x="168" y="85" width="3" height="12"/><rect x="184" y="85" width="3" height="12"/><rect x="197" y="85" width="3" height="12"/>
+  </g>
+  <!-- crop field -->
+  <rect x="112" y="100" width="92" height="18" fill="#8b5a2b"/>
+  <g fill="#6b4220"><rect x="112" y="104" width="92" height="1"/><rect x="112" y="110" width="92" height="1"/><rect x="112" y="116" width="92" height="1"/></g>
+  <g fill="#4e9a3d">
+    <rect x="116" y="101" width="3" height="3"/><rect x="128" y="101" width="3" height="3"/><rect x="140" y="101" width="3" height="3"/><rect x="152" y="101" width="3" height="3"/><rect x="164" y="101" width="3" height="3"/><rect x="176" y="101" width="3" height="3"/><rect x="188" y="101" width="3" height="3"/>
+    <rect x="122" y="107" width="3" height="3"/><rect x="134" y="107" width="3" height="3"/><rect x="146" y="107" width="3" height="3"/><rect x="158" y="107" width="3" height="3"/><rect x="170" y="107" width="3" height="3"/><rect x="182" y="107" width="3" height="3"/><rect x="194" y="107" width="3" height="3"/>
+    <rect x="116" y="113" width="3" height="3"/><rect x="128" y="113" width="3" height="3"/><rect x="140" y="113" width="3" height="3"/><rect x="152" y="113" width="3" height="3"/><rect x="164" y="113" width="3" height="3"/><rect x="176" y="113" width="3" height="3"/><rect x="188" y="113" width="3" height="3"/>
+  </g>
+  <g fill="#f2b53a"><rect x="129" y="100" width="1" height="1"/><rect x="153" y="100" width="1" height="1"/><rect x="177" y="100" width="1" height="1"/></g>
+  <g fill="#d9546b"><rect x="135" y="106" width="1" height="1"/><rect x="159" y="106" width="1" height="1"/><rect x="183" y="106" width="1" height="1"/></g>
+  <!-- trees -->
+  <g>
+    <rect x="232" y="84" width="6" height="16" fill="#7a4a2a"/>
+    <rect x="222" y="64" width="26" height="22" fill="#3f8f46"/><rect x="226" y="58" width="18" height="8" fill="#3f8f46"/><rect x="226" y="66" width="10" height="8" fill="#57a957"/>
+    <rect x="236" y="74" width="3" height="3" fill="#d9546b"/><rect x="228" y="78" width="3" height="3" fill="#d9546b"/>
+    <rect x="276" y="80" width="6" height="18" fill="#7a4a2a"/>
+    <rect x="264" y="58" width="30" height="24" fill="#3f8f46"/><rect x="269" y="52" width="20" height="8" fill="#3f8f46"/><rect x="268" y="60" width="12" height="9" fill="#57a957"/>
+    <rect x="10" y="80" width="5" height="14" fill="#7a4a2a"/>
+    <rect x="2" y="64" width="22" height="18" fill="#3f8f46"/><rect x="6" y="60" width="14" height="6" fill="#57a957"/>
+  </g>
+  <!-- flowers -->
+  <g fill="#ffffff"><rect x="214" y="104" width="2" height="2"/><rect x="250" y="110" width="2" height="2"/><rect x="300" y="102" width="2" height="2"/><rect x="24" y="108" width="2" height="2"/></g>
+  <g fill="#f2b53a"><rect x="226" y="112" width="2" height="2"/><rect x="286" y="108" width="2" height="2"/><rect x="34" y="102" width="2" height="2"/></g>
+  <g fill="#d9546b"><rect x="240" y="106" width="2" height="2"/><rect x="310" y="114" width="2" height="2"/><rect x="18" y="114" width="2" height="2"/></g>
+</svg>
+
 <div class="wrap">
 
-<header>
-  <span class="hello">Merhaba 👋</span>
+<section class="panel intro">
+  <span class="badge">Merhaba!</span>
   <h1>Ben Semih Bayoğlu</h1>
-  <p class="lead">Coğrafya öğretmenliği son sınıf öğrencisiyim. Yaklaşık yedi yıldır video çekip kurguluyorum, bu dönem de kendime yeni beceriler eklemek için bir öğrenme yolculuğuna çıktım. Bu sayfa o yolculuğun kısa bir özeti.</p>
+  <p class="lead">Coğrafya öğretmenliği son sınıf öğrencisiyim. Yaklaşık yedi yıldır video çekip kurguluyorum, bu dönemde de kendime yeni beceriler eklemek için bir öğrenme yolculuğuna çıktım. Bu sayfa o yolculuğun kısa bir özeti.</p>
   <nav>
-    <a href="#kanal">YouTube kanalım</a>
+    <a href="#videolar">Videolarım</a>
     <a href="#gunluk">Öğrenme günlüğüm</a>
     <a href="#iletisim">İletişim</a>
   </nav>
-</header>
+</section>
 
-<section id="kanal">
-  <div class="yt">
-    <h2>hyase · YouTube</h2>
-    <p>Video kurgusu benim için bir hobiden fazlası. Ergenlikte başladığım bu iş, zamanla oyun anlarından arkadaş grubumla çektiğimiz eğlence videolarına, dublajlardan yapay zekâyla ürettiğim şarkı kliplerine kadar yüzü aşkın videoya dönüştü. Çoğunu hiçbir yere yüklemedim ama bir kısmı <strong>hyase</strong> kanalımda duruyor.</p>
-    <p>Kanalda en çok sevdiğim seri, her biri bir yılın anılarını toplayan <em>“2016”, “2017”, “2024”… “2028”</em> başlıklı derleme videolar. Bunların yanında CS2, Chivalry 2, Dishonored 2 gibi oyunlardan kesitler ve kısa, komik halı saha anları var. Programlarda da sürekli kendimi geliştirdim: önce Movavi, son üç yıldır CapCut, bu dönem de Adobe Premiere.</p>
-    <div class="tags"><span>35 video</span><span>Yıllık anı derlemeleri</span><span>Oyun kesitleri</span><span>Arkadaş grubu videoları</span><span>CapCut · Premiere</span></div>
-    <a class="btn" href="https://www.youtube.com/@be2rin" target="_blank" rel="noopener">Kanala git →</a>
+<section class="panel" id="videolar">
+  <h2>Video köşem</h2>
+  <p>Video kurgusu benim için bir hobiden fazlası. Ergenlikte başladığım bu iş, zamanla oyun anlarından arkadaş grubumla çektiğimiz eğlence videolarına, dublajlardan yapay zekâyla ürettiğim şarkı kliplerine kadar yüzü aşkın videoya dönüştü. Çoğunu hiçbir yere yüklemedim, bir kısmını ise yıllar içinde paylaştım.</p>
+  <p class="sub">Programlarda da sürekli kendimi geliştirdim: önce Movavi, son üç yıldır CapCut, bu dönemde de Adobe Premiere. İşte birkaç kısa kesit:</p>
+  <div class="videos">
+    <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/kgRvNzX447o?rel=0&amp;modestbranding=1" title="Chivalry 2" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p>Chivalry 2</p></div>
+    <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/DJrFq4v8WGA?rel=0&amp;modestbranding=1" title="CS2" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p>CS2</p></div>
+    <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/sLAqxuAjY4k?rel=0&amp;modestbranding=1" title="Halı saha" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p>Halı saha</p></div>
+    <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/QXkOnMstV-4?rel=0&amp;modestbranding=1" title="Kalede" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p>Kalede</p></div>
+    <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/Cb4zFBzaX9M?rel=0&amp;modestbranding=1" title="Gol anı" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p>Gol anı</p></div>
   </div>
 </section>
 
-<section id="gunluk">
+<section class="panel" id="gunluk">
   <h2>Öğrenme günlüğüm</h2>
   <p class="sub">Hayat Boyu Öğrenme dersi kapsamında aldığım eğitimler ve her birini neden seçtiğim.</p>
   <div class="grid">
 
     <article class="card t-digital">
-      <span class="meta">Dijital beceri</span>
+      <span class="tag">Dijital beceri</span>
       <h3>Yapay zekâ ile video işleme</h3>
       <p>Video işleme yapay zekâlarını hiç doğru dürüst kullanmamıştım. Özellikle yeşil ekran ihtiyacım vardı, hazır yeşil ekranlarla idare ediyordum. Bu eğitimle kendi avatarımı oluşturdum, arka plan kaldırmayı ve hareket takibi gibi ondan fazla özelliği öğrendim.</p>
       <p class="gain">Hedefim: gerçekte çekemeyeceğim sahneleri kısa yapay zekâ videolarıyla derslerime eklemek.</p>
     </article>
 
     <article class="card t-digital">
-      <span class="meta">Dijital beceri</span>
+      <span class="tag">Dijital beceri</span>
       <h3>ElevenLabs ile seslendirme</h3>
       <p>Ödevlerimde zaten ElevenLabs kullanıyordum ama yüzeysel biliyordum. Suno'da amatörce müzik ürettiğim için seslendirmeye ayrı bir ilgim var. Ses klonlamayı, daha doğal okuma için özel direktifleri ve ses efekti üretmeyi öğrendim.</p>
       <p class="gain">Hedefim: sunumlarımı profesyonel seslendirmelerle daha dikkat çekici yapmak.</p>
     </article>
 
     <article class="card t-digital">
-      <span class="meta">Dijital beceri</span>
+      <span class="tag">Dijital beceri</span>
       <h3>Yapay zekâ okuryazarlığı</h3>
       <p>Madem bu araçları kullanıyorum, işin temelini de bilmeliyim diye düşündüm. Risklere ve etik kullanıma yeterince dikkat etmiyordum. Eğitim, kişisel verilerimi korumayı ve algoritmaların nasıl çalıştığını anlamamı sağladı.</p>
       <p class="gain">Dürüst not: iyi komut yazmayı öğrenmeyi de umuyordum, o kısım eksik kaldı.</p>
     </article>
 
     <article class="card t-digital">
-      <span class="meta">Dijital beceri</span>
+      <span class="tag">Dijital beceri</span>
       <h3>Adobe Premiere ile video editörlüğü</h3>
       <p>Yıllardır temel programlarla kurgu yapıyordum ama Adobe programlarına hiç ısınamamıştım. Ürettiğim videolara en uygun olanın Premiere olduğunu düşündüm. Yeni kurgu teknikleri, renk düzenleme ve programın arayüzünü öğrendim.</p>
       <p class="gain">Hedefim: kendi videolarımı izlerken şüphe değil memnuniyet hissetmek.</p>
     </article>
 
     <article class="card t-branch">
-      <span class="meta">Branşım</span>
+      <span class="tag">Branşım</span>
       <h3>Fotoğrafçılık teknikleri</h3>
-      <p>Fotoğrafa hep mesafeli oldum, hâlâ da öyleyim. Ama bölüm gezilerinde fotoğraf çekiyorum ve derslerimde internetteki kalitesiz görsellere mahkûm kalmak istemiyorum. ISO, diyafram, kompozisyon gibi temel kavramları ve farklı durumlarda nasıl çekim yapılacağını öğrendim.</p>
+      <p>Fotoğrafa hep mesafeli oldum, hâlâ da öyleyim. Yine de bölüm gezilerinde fotoğraf çekiyorum ve derslerimde internetteki kalitesiz görsellere mahkûm kalmak istemiyorum. ISO, diyafram, kompozisyon gibi temel kavramları ve farklı durumlarda nasıl çekim yapılacağını öğrendim.</p>
       <p class="gain">Fikrim: gezilerde öğrencilerle coğrafi unsurları fotoğraflayıp bir proje haline getirmek.</p>
     </article>
 
     <article class="card t-branch">
-      <span class="meta">Branşım</span>
+      <span class="tag">Branşım</span>
       <h3>Dünya kültürleri ve destinasyonları</h3>
-      <p>Coğrafyayı seçmemin sebebi başka ülkelere ve kültürlere olan ilgimdi, ama üniversitede beşeri ve bölgesel coğrafya dersleri azdı. Bu eğitimle o boşluğu biraz doldurdum. Kültürel gecikme, kültür şoku gibi kavramları ve kültür–turizm ilişkisini öğrendim.</p>
+      <p>Coğrafyayı seçmemin sebebi başka ülkelere ve kültürlere olan ilgimdi ama üniversitede beşeri ve bölgesel coğrafya dersleri azdı. Bu eğitimle o boşluğu biraz doldurdum. Kültürel gecikme, kültür şoku gibi kavramları ve kültür–turizm ilişkisini öğrendim.</p>
       <p class="gain">Hedefim: öğrencilerimin farklı kültürleri ön yargısız tanımasına yardım etmek.</p>
     </article>
 
     <article class="card t-life">
-      <span class="meta">Öğretmenlik &amp; yaşam</span>
+      <span class="tag">Öğretmenlik &amp; yaşam</span>
       <h3>Çocukla iletişim</h3>
       <p>Liseden beri hayalim sınıf öğretmenliğiydi, çocuklarla iletişim kurmayı hep sevdim. Lise öğrencileriyle çalışacak olsam da bu bilgilerin işime yarayacağını düşündüm. Çocuklarla konuşurken nelere dikkat etmem gerektiğini ve problem çözme becerilerini nasıl destekleyeceğimi öğrendim.</p>
     </article>
 
     <article class="card t-life">
-      <span class="meta">Öğretmenlik &amp; yaşam</span>
+      <span class="tag">Öğretmenlik &amp; yaşam</span>
       <h3>Kişisel stres yönetimi</h3>
       <p>Üniversite hayatı stresi hayatımın her yerine taşıdı. Son bir yıldır bakış açımı değiştirmeye çalışıyordum, bu eğitimle yeni taktikler öğrendim. Artık daha az öfkeleniyorum ve bazı takıntılarımı görmezden gelebiliyorum.</p>
       <p class="gain">Hedefim: ileride benzer şeyler yaşayan öğrencilerime rehberlik edebilmek.</p>
     </article>
 
     <article class="card t-life">
-      <span class="meta">Öğretmenlik &amp; yaşam</span>
+      <span class="tag">Öğretmenlik &amp; yaşam</span>
       <h3>Manipülasyon teknikleri</h3>
       <p>Bence sınıf yönetimi bilgi aktarmaktan bile önemli. Öğrenciler bazen farkında olmadan öğretmeni yönlendirmeye çalışabiliyor. Manipülasyon farkındalığı kazanmak ve kendimi de daha iyi tanımak istedim. Hem fark etmeyi hem de baş etme yollarını öğrendim.</p>
-      <p class="gain">İlkem: kimsenin duygularını kendi çıkarım için yönlendirmemek, ama kendimi de korumak.</p>
+      <p class="gain">İlkem: kimsenin duygularını kendi çıkarım için yönlendirmemek ama kendimi de korumak.</p>
     </article>
 
     <article class="card t-life">
-      <span class="meta">Öğretmenlik &amp; yaşam</span>
+      <span class="tag">Öğretmenlik &amp; yaşam</span>
       <h3>Zaman yönetimi ve erteleme</h3>
-      <p>Bir işe oturduğumda saatlerce bırakmam, ama oturana kadar yüzlerce bahane üretirim. Bu iki eğitimin bana sihirli bir çözüm vermeyeceğini biliyordum. Yine de büyük bir şey öğrendim: beni erteletenin mükemmeliyetçiliğim olduğunu fark ettim. Artık işleri küçük parçalara bölüp tek bir parçadan başlıyorum.</p>
+      <p>Bir işe oturduğumda saatlerce bırakmam ama oturana kadar yüzlerce bahane üretirim. Bu iki eğitimin bana sihirli bir çözüm vermeyeceğini biliyordum. Yine de büyük bir şey öğrendim: beni erteletenin mükemmeliyetçiliğim olduğunu fark ettim. Artık işleri küçük parçalara bölüp tek bir parçadan başlıyorum.</p>
     </article>
 
     <article class="card wide t-digital">
-      <span class="meta">Ekstra</span>
+      <span class="tag">Ekstra</span>
       <h3>Audacity ve kriz yönetimi</h3>
-      <p class="extra">Bunlara ek olarak Bilgeİş üzerinden <strong>Audacity Programıyla Tanışalım</strong> ve <strong>Kriz Yönetimi</strong> eğitimlerini de tamamladım. Biri ses düzenleme tarafımı, diğeri baskı altında sakin kalabilme tarafımı destekliyor.</p>
+      <p>Bunlara ek olarak Bilgeİş üzerinden <strong>Audacity Programıyla Tanışalım</strong> ve <strong>Kriz Yönetimi</strong> eğitimlerini de tamamladım. Biri ses düzenleme tarafımı, diğeri baskı altında sakin kalabilme tarafımı destekliyor.</p>
     </article>
 
   </div>
 </section>
 
-<section>
-  <div class="closing">
-    <h2>Neden bu kadar eğitim?</h2>
-    <p>Dijital eğitimleri özellikle birbirine bağlı seçtim. Yapay zekâ ile video üretmek, ElevenLabs ile seslendirmek, Premiere ile kurgulamak ve bütün bunları yapay zekâ okuryazarlığıyla bilinçli yapmak tek bir hedefe çıkıyor: öğrencilerimin dikkatini çeken, akılda kalan ders materyalleri hazırlamak. Diğerleri de iyi bir öğretmen ve daha dengeli bir insan olma tarafımı besliyor. Bu süreç burada bitmiyor, öğrenmeye devam.</p>
-  </div>
+<section class="panel">
+  <h2>Neden bu kadar eğitim?</h2>
+  <p>Dijital eğitimleri özellikle birbirine bağlı seçtim. Yapay zekâ ile video üretmek, ElevenLabs ile seslendirmek, Premiere ile kurgulamak ve bütün bunları yapay zekâ okuryazarlığıyla bilinçli yapmak tek bir hedefe çıkıyor: öğrencilerimin dikkatini çeken, akılda kalan ders materyalleri hazırlamak. Diğerleri de iyi bir öğretmen ve daha dengeli bir insan olma tarafımı besliyor. Bu süreç burada bitmiyor, öğrenmeye devam.</p>
 </section>
 
 <footer id="iletisim">
-  <p>Bana ulaşmak için: <a href="mailto:riikibara@gmail.com">riikibara@gmail.com</a> · <a href="https://www.youtube.com/@be2rin" target="_blank" rel="noopener">YouTube</a></p>
+  <p class="pix">Bana ulaşmak için: <a href="mailto:riikibara@gmail.com">riikibara@gmail.com</a></p>
   <p>© 2026 Semih Bayoğlu · Antalya</p>
 </footer>
 
